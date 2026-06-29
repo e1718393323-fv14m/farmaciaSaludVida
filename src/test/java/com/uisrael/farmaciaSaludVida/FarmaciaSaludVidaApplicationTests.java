@@ -14,28 +14,28 @@ import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.FarmaciaEn
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.InventarioEntity;
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.LaboratorioEntity;
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.MedicamentoEntity;
-import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.ICategoriaRepositorio;
-import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IClienteRepositorio;
-import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IFarmaciaRepositorio;
-import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IInventarioRepositorio;
-import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.ILaboratorioRepositorio;
-import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IMedicamentoRepositorio;
+import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.ICategoriaJpaRepository;
+import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IClienteJpaRepository;
+import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IFarmaciaJpaRepository;
+import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IInventarioJpaRepository;
+import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.ILaboratorioJpaRepository;
+import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IMedicamentoJpaRepository;
 
 @SpringBootTest
 class FarmaciaSaludVidaApplicationTests {
 
 	@Autowired
-	private ICategoriaRepositorio repoCategoria;
+	private ICategoriaJpaRepository repoCategoria;
 	@Autowired
-	private ILaboratorioRepositorio repoLaboratorio;
+	private ILaboratorioJpaRepository repoLaboratorio;
 	@Autowired
-	private IMedicamentoRepositorio repoMedicamento;
+	private IMedicamentoJpaRepository repoMedicamento;
 	@Autowired
-	private IFarmaciaRepositorio repoFarmacia;
+	private IFarmaciaJpaRepository repoFarmacia;
 	@Autowired
-	private IInventarioRepositorio repoInventario;
+	private IInventarioJpaRepository repoInventario;
 	@Autowired
-	private IClienteRepositorio repoCliente;
+	private IClienteJpaRepository repoCliente;
 
 	@Test
 	void contextLoads() {
@@ -48,10 +48,10 @@ class FarmaciaSaludVidaApplicationTests {
 
 		// 2) Laboratorio
 		LaboratorioEntity laboratorio = new LaboratorioEntity();
-		laboratorio.setNombre("Rivefar S.A.");
+		laboratorio.setNombre("Genfar S.A.");
 		laboratorio.setRuc("1790012345001");
 		laboratorio.setTelefono("022345678");
-		laboratorio.setEmail("contacto@rivefar.com.ec");
+		laboratorio.setEmail("contacto@genfar.com");
 		laboratorio.setDireccion("Av. Amazonas y Naciones Unidas, Quito");
 		repoLaboratorio.save(laboratorio);
 
@@ -76,7 +76,7 @@ class FarmaciaSaludVidaApplicationTests {
 		farmacia.setTelefono("023456789");
 		repoFarmacia.save(farmacia);
 
-		// 5) Inventario (stock del medicamento)
+		// 5) Inventario (stock del medicamento en esa farmacia)
 		InventarioEntity inventario = new InventarioEntity();
 		inventario.setFarmacia(farmacia);
 		inventario.setMedicamento(medicamento);
@@ -89,11 +89,15 @@ class FarmaciaSaludVidaApplicationTests {
 		cliente.setNombre("Maria Lopez");
 		cliente.setIdentificacion("1712345678");
 		cliente.setTipo(TipoCliente.PARTICULAR);
-		cliente.setEmail("maria.lopez@gmail.com");
+		cliente.setEmail("maria.lopez@correo.com");
 		cliente.setTelefono("0991234567");
 		cliente.setDireccion("La Carolina, Quito");
 		cliente.setFrecuenciaCompraMensual(3);
 		cliente.setVolumenCompraMensual(45.0);
 		repoCliente.save(cliente);
+
+		// 7) Probar una consulta JPQL
+		var vencidos = repoMedicamento.buscarVencidos(LocalDate.now());
+		System.out.println("Medicamentos vencidos: " + vencidos.size());
 	}
 }
