@@ -6,7 +6,6 @@ import com.uisrael.farmaciaSaludVida.dominio.entidades.Cliente;
 import com.uisrael.farmaciaSaludVida.presentacion.dto.request.ClienteRequestDto;
 import com.uisrael.farmaciaSaludVida.presentacion.dto.response.ClienteResponseDto;
 
-/** Mapeador de presentacion: DTO <-> Dominio para Cliente (MapStruct, cuerpo a mano). */
 @Mapper(componentModel = "spring")
 public interface IClienteDtoMapper {
 

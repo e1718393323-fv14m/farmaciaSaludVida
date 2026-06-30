@@ -26,10 +26,6 @@ public class Cliente {
     private double volumenCompraMensual;
     private CategoriaCliente categoria;
 
-    /**
-     * Clasifica al cliente combinando frecuencia (numero de pedidos)
-     * y volumen (monto) de compra mensual.
-     */
     public CategoriaCliente clasificar() {
         if (frecuenciaCompraMensual >= 10 || volumenCompraMensual >= 2000) {
             this.categoria = CategoriaCliente.PREFERENCIAL;

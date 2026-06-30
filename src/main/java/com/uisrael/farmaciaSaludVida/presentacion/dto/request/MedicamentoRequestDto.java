@@ -5,7 +5,6 @@ import java.time.LocalDate;
 
 import lombok.*;
 
-/** Datos que ENTRAN para crear/actualizar un medicamento. */
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class MedicamentoRequestDto {
     private String codigo;

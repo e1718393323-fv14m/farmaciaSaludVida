@@ -5,7 +5,6 @@ import org.mapstruct.Mapper;
 import com.uisrael.farmaciaSaludVida.dominio.entidades.Cliente;
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.ClienteEntity;
 
-/** Mapeador JPA <-> Dominio para Cliente (MapStruct, cuerpo a mano). */
 @Mapper(componentModel = "spring")
 public interface IClienteJpaMapper {
 

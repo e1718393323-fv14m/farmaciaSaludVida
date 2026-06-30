@@ -10,7 +10,6 @@ import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.mapeadores.IMe
 import com.uisrael.farmaciaSaludVida.infraestructura.repositorios.IMedicamentoJpaRepository;
 import org.springframework.stereotype.Component;
 
-/** Adaptador de salida: implementa el puerto del dominio usando Spring Data JPA + MapStruct. */
 @Component
 public class MedicamentoAdaptador implements IMedicamentoRepositorio {
 

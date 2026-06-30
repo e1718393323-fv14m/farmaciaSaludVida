@@ -8,7 +8,6 @@ import java.util.List;
 import com.uisrael.farmaciaSaludVida.dominio.entidades.EstadoPedido;
 import lombok.*;
 
-/** Datos que SALEN al consultar un pedido (con total y estado). */
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class PedidoResponseDto {
     private Long id;

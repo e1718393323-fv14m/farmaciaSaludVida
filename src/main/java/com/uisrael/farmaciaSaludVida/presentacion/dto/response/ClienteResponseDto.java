@@ -4,7 +4,6 @@ import com.uisrael.farmaciaSaludVida.dominio.entidades.CategoriaCliente;
 import com.uisrael.farmaciaSaludVida.dominio.entidades.TipoCliente;
 import lombok.*;
 
-/** Datos que SALEN al consultar un cliente (incluye su clasificacion). */
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class ClienteResponseDto {
     private Long id;

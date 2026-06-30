@@ -20,7 +20,7 @@ public class GestionarMedicamentoServicio implements GestionarMedicamentoCasoUso
 
     @Override
     public Medicamento registrar(Medicamento medicamento) {
-        medicamento.validar(); // categoria + laboratorio + precio
+        medicamento.validar();
         if (medicamento.getCodigo() != null && repositorio.existePorCodigo(medicamento.getCodigo())) {
             throw new ReglaNegocioException("Ya existe un medicamento con el codigo " + medicamento.getCodigo());
         }

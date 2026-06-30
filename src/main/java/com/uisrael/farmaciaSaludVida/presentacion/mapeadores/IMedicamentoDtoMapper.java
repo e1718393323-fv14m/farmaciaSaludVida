@@ -8,7 +8,6 @@ import com.uisrael.farmaciaSaludVida.dominio.entidades.Medicamento;
 import com.uisrael.farmaciaSaludVida.presentacion.dto.request.MedicamentoRequestDto;
 import com.uisrael.farmaciaSaludVida.presentacion.dto.response.MedicamentoResponseDto;
 
-/** Mapeador de presentacion: DTO <-> Dominio para Medicamento (MapStruct, cuerpo a mano). */
 @Mapper(componentModel = "spring")
 public interface IMedicamentoDtoMapper {
 

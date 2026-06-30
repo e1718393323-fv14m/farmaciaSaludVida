@@ -10,9 +10,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/**
- * Regla de negocio: los pedidos pasan por estados definidos antes de ser entregados.
- */
 @Data
 @Builder
 @NoArgsConstructor
@@ -33,7 +30,6 @@ public class Pedido {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    /** Aplica una transicion de estado validando la maquina de estados. */
     public void avanzarEstado(EstadoPedido nuevoEstado) {
         if (estado == null) {
             estado = EstadoPedido.PENDIENTE;

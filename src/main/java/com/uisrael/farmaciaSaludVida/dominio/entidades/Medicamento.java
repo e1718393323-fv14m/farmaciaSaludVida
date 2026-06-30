@@ -28,12 +28,10 @@ public class Medicamento {
     private Categoria categoria;
     private Laboratorio laboratorio;
 
-    /** Regla: producto vencido no puede venderse. */
     public boolean estaVencido(LocalDate fechaReferencia) {
         return fechaVencimiento != null && fechaVencimiento.isBefore(fechaReferencia);
     }
 
-    /** Validacion de invariantes del dominio. */
     public void validar() {
         if (categoria == null) {
             throw new IllegalStateException("El medicamento debe tener una categoria.");

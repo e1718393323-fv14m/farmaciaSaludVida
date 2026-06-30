@@ -9,7 +9,6 @@ import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.FarmaciaEn
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.InventarioEntity;
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.MedicamentoEntity;
 
-/** Mapeador JPA <-> Dominio para Inventario (MapStruct, cuerpo a mano). */
 @Mapper(componentModel = "spring")
 public interface IInventarioJpaMapper {
 

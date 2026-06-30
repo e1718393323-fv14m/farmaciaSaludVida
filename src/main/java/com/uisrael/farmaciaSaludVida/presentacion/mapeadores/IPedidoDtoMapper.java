@@ -13,7 +13,6 @@ import com.uisrael.farmaciaSaludVida.presentacion.dto.request.PedidoRequestDto;
 import com.uisrael.farmaciaSaludVida.presentacion.dto.response.DetallePedidoResponseDto;
 import com.uisrael.farmaciaSaludVida.presentacion.dto.response.PedidoResponseDto;
 
-/** Mapeador de presentacion: DTO <-> Dominio para Pedido (MapStruct, cuerpo a mano). */
 @Mapper(componentModel = "spring")
 public interface IPedidoDtoMapper {
 

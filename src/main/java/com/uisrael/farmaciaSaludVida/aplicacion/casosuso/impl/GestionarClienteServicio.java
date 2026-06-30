@@ -19,7 +19,7 @@ public class GestionarClienteServicio implements GestionarClienteCasoUso {
 
     @Override
     public Cliente registrar(Cliente cliente) {
-        cliente.clasificar(); // regla: clasificar por frecuencia y volumen
+        cliente.clasificar();
         return repositorio.guardar(cliente);
     }
 

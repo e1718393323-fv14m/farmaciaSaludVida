@@ -16,10 +16,6 @@ import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.FarmaciaEn
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.MedicamentoEntity;
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.PedidoEntity;
 
-/**
- * Mapeador JPA <-> Dominio para Pedido (MapStruct, cuerpo a mano).
- * Maneja la lista de detalles y enlaza la referencia inversa (detalle -> pedido).
- */
 @Mapper(componentModel = "spring")
 public interface IPedidoJpaMapper {
 

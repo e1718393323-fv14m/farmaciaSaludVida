@@ -9,12 +9,6 @@ import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.CategoriaE
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.LaboratorioEntity;
 import com.uisrael.farmaciaSaludVida.infraestructura.persistencia.jpa.MedicamentoEntity;
 
-/**
- * Mapeador JPA <-> Dominio para Medicamento.
- * Estilo fifa2026: interfaz anotada con @Mapper de MapStruct (componentModel = spring),
- * pero con el cuerpo del mapeo escrito a mano (metodos default) para controlar las
- * relaciones (categoria, laboratorio) y evitar mapeos ambiguos.
- */
 @Mapper(componentModel = "spring")
 public interface IMedicamentoJpaMapper {
 

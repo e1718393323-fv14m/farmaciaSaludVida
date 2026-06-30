@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 
 import lombok.*;
 
-/** Linea de detalle que SALE al consultar un pedido (con subtotal calculado). */
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class DetallePedidoResponseDto {
     private Long medicamentoId;

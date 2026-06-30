@@ -93,7 +93,7 @@ public class GestionarPedidoServicio implements GestionarPedidoCasoUso {
     @Transactional
     public Pedido cambiarEstado(Long pedidoId, EstadoPedido nuevoEstado) {
         Pedido pedido = obtener(pedidoId);
-        pedido.avanzarEstado(nuevoEstado); // valida la maquina de estados
+        pedido.avanzarEstado(nuevoEstado);
         return pedidoRepositorio.guardar(pedido);
     }
 

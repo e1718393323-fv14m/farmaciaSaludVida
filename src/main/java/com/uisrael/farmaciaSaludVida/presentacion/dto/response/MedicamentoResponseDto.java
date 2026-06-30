@@ -5,7 +5,6 @@ import java.time.LocalDate;
 
 import lombok.*;
 
-/** Datos que SALEN al consultar un medicamento. */
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class MedicamentoResponseDto {
     private Long id;
